@@ -284,12 +284,12 @@ function History({ month, setMonth, entries, income, spent, onPickMonth, onSelec
 
 const OUT_CATS = ['Food', 'Transport', 'Fuel', 'Home', 'Shopping', 'Bills', 'Health', 'Travel', 'Other'];
 const IN_CATS = ['Salary', 'Freelance', 'Business', 'Gift', 'Other'];
-const OUT_MODES = [{ value: 'UPI', label: 'UPI' }, { value: 'Cash', label: 'Cash' }, { value: 'Card', label: 'Card' }, { value: 'Bank transfer', label: 'Bank' }, { value: 'Other', label: 'Other' }];
+const OUT_MODES = [{ value: 'GPay', label: 'GPay' }, { value: 'PhonePe', label: 'PhonePe' }, { value: 'BHIM', label: 'BHIM' }, { value: 'Paytm', label: 'Paytm' }, { value: 'Cash', label: 'Cash' }, { value: 'Other', label: 'Other' }];
 const FUEL_MODES = [{ value: 'GPay', label: 'GPay' }, { value: 'PhonePe', label: 'PhonePe' }, { value: 'BHIM', label: 'BHIM' }, { value: 'Paytm', label: 'Paytm' }, { value: 'Cash', label: 'Cash' }];
 
 function AddEntry({ onSave }) {
   const [kind, setKind] = useState('expense'); const [amount, setAmount] = useState(''); const [category, setCategory] = useState('Food'); const [date, setDate] = useState(today());
-  const [method, setMethod] = useState('UPI'); const [note, setNote] = useState(''); const [error, setError] = useState(''); const [saving, setSaving] = useState(false);
+  const [method, setMethod] = useState('GPay'); const [note, setNote] = useState(''); const [error, setError] = useState(''); const [saving, setSaving] = useState(false);
   const isIn = kind === 'income'; const cats = isIn ? IN_CATS : OUT_CATS;
   const dateLabel = date === today() ? `Today, ${shortDate(date)}` : shortDate(date);
   async function submit(e) {
@@ -302,7 +302,7 @@ function AddEntry({ onSave }) {
     <Seg value={kind} onChange={(k) => { setKind(k); setCategory(k === 'income' ? 'Salary' : 'Food'); }} options={[{ value: 'expense', label: 'Out' }, { value: 'income', label: 'In', white: true }]} />
     <div><div className="lbl">Amount</div><div className="amount"><span className="cur">₹</span><input inputMode="decimal" value={amount} onChange={(e) => { const v = e.target.value; if (/^\d*\.?\d{0,2}$/.test(v)) setAmount(v); }} placeholder="0" aria-label="Amount" /></div></div>
     <div><div className="lbl">{isIn ? 'Income type' : 'Spent on'}</div><div className={'cats' + (isIn ? ' three' : '')}>{cats.map((c) => <button type="button" key={c} className={'cat' + (c === category ? ' on' : '')} onClick={() => setCategory(c)}><CatIcon cat={c} />{c}</button>)}</div></div>
-    <div><div className="lbl">{isIn ? 'Received via' : 'Paid via'}</div><Modes modes={isIn ? OUT_MODES : OUT_MODES} value={method} onChange={setMethod} /></div>
+    <div><div className="lbl">{isIn ? 'Received via' : 'Paid via'}</div><Modes modes={OUT_MODES} value={method} onChange={setMethod} /></div>
     <input className="field" value={note} onChange={(e) => setNote(e.target.value)} placeholder={category === 'Freelance' ? 'Client name (optional)' : 'Add a note (optional)'} aria-label="Note" />
     {error && <div className="form-message">{error}</div>}
     <button className="btn" disabled={saving || !(Number(amount) > 0)}>{saving ? 'Saving…' : isIn ? 'Save income' : 'Save expense'}</button>

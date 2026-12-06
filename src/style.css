@@ -24,6 +24,23 @@ h1, h2, h3, p { margin: 0; }
 
 .app { min-height: 100vh; background: var(--page); }
 .wrap { max-width: 480px; margin: 0 auto; padding: calc(22px + env(safe-area-inset-top)) 20px calc(96px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+.add-entry { gap: 12px; padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+.add-entry .lbl { margin-bottom: 7px; }
+.add-entry .cat { height: 56px; gap: 3px; border-radius: 13px; font-size: 11px; }
+.add-entry .cat svg { width: 18px; height: 18px; }
+.add-entry .cats { gap: 7px; }
+.add-entry .pay { height: 40px; gap: 6px; font-size: 13px; }
+.add-entry .pays { gap: 7px; }
+.add-entry .amount input { font-size: 52px; }
+.add-entry > .field { height: 44px; }
+.add-entry > .btn { height: 48px; }
+@media (max-height: 780px) {
+  .add-entry { gap: 9px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .add-entry .cat { height: 50px; }
+  .add-entry .pay { height: 36px; }
+  .add-entry .amount input { font-size: 48px; }
+  .add-entry > .btn { height: 44px; }
+}
 .wrap.center-page { min-height: 100vh; justify-content: center; padding-bottom: 40px; }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .title { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }

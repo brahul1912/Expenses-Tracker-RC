@@ -297,7 +297,7 @@ function AddEntry({ onSave }) {
     try { await onSave({ kind, amount: Number(amount), category, payment_method: method, occurred_on: date, note }); setAmount(''); setNote(''); }
     catch (ex) { setError(ex.message); } finally { setSaving(false); }
   }
-  return <form className="wrap" onSubmit={submit}>
+  return <form className="wrap add-entry" onSubmit={submit}>
     <div className="head"><h1 className="title">Add entry</h1><label className="glass date-chip"><CalendarDays size={16} />{dateLabel}<input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} aria-label="Date" /></label></div>
     <Seg value={kind} onChange={(k) => { setKind(k); setCategory(k === 'income' ? 'Salary' : 'Food'); }} options={[{ value: 'expense', label: 'Out' }, { value: 'income', label: 'In', white: true }]} />
     <div><div className="lbl">Amount</div><div className="amount"><span className="cur">₹</span><input inputMode="decimal" value={amount} onChange={(e) => { const v = e.target.value; if (/^\d*\.?\d{0,2}$/.test(v)) setAmount(v); }} placeholder="0" aria-label="Amount" /></div></div>

@@ -172,7 +172,7 @@ const fullDate = (d) => d ? new Date(`${d}T12:00:00`).toLocaleDateString('en-IN'
 const shortDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 const compact = (v) => v >= 100000 ? `₹${(v / 100000).toFixed(1).replace('.0', '')}L` : v >= 1000 ? `₹${(v / 1000).toFixed(1).replace('.0', '')}k` : `₹${Math.round(v)}`;
 
-const CAT = { Food: Utensils, Transport: Bus, Fuel: Fuel, Home: House, Shopping: ShoppingBag, Bills: Receipt, Health: HeartPulse, Travel: Car, Salary: Banknote, Freelance: Laptop, Business: Briefcase, Gift: Gift, Other: Ellipsis };
+const CAT = { Food: Utensils, Transport: Bus, Fuel: Fuel, Home: House, Shopping: ShoppingBag, Bills: Receipt, Health: HeartPulse, Travel: Car, Salary: Banknote, Loan: Banknote, Freelance: Laptop, Business: Briefcase, Gift: Gift, Other: Ellipsis };
 function CatIcon({ cat, size = 22 }) { const C = CAT[cat] || Ellipsis; return <C size={size} strokeWidth={1.8} />; }
 
 function Brand() { return <div className="brand"><img className="brand-mark" src="/expenso-icon.svg" alt="" /><span>Expenso</span></div>; }
@@ -282,8 +282,8 @@ function History({ month, setMonth, entries, income, spent, onPickMonth, onSelec
   </div>;
 }
 
-const OUT_CATS = ['Food', 'Transport', 'Fuel', 'Home', 'Shopping', 'Bills', 'Health', 'Travel', 'Other'];
-const IN_CATS = ['Salary', 'Freelance', 'Business', 'Gift', 'Other'];
+const OUT_CATS = ['Food', 'Transport', 'Fuel', 'Home', 'Shopping', 'Bills', 'Health', 'Travel', 'Loan', 'Other'];
+const IN_CATS = ['Salary', 'Freelance', 'Business', 'Gift', 'Loan', 'Other'];
 const OUT_MODES = [{ value: 'GPay', label: 'GPay' }, { value: 'PhonePe', label: 'PhonePe' }, { value: 'BHIM', label: 'BHIM' }, { value: 'Paytm', label: 'Paytm' }, { value: 'Cash', label: 'Cash' }, { value: 'Other', label: 'Other' }];
 const FUEL_MODES = [{ value: 'GPay', label: 'GPay' }, { value: 'PhonePe', label: 'PhonePe' }, { value: 'BHIM', label: 'BHIM' }, { value: 'Paytm', label: 'Paytm' }, { value: 'Cash', label: 'Cash' }];
 
